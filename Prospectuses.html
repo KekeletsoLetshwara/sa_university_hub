@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Prospectuses | SA University Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #0056b3;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --black: #000000;
+            --light-gray: #f9f9f9;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+      
+        header {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--white);
+        }
+        
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+      
+        .page-header {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        
+        .university-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .university-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .university-item:last-child {
+            border-bottom: none;
+        }
+        
+        .university-name {
+            font-weight: 600;
+            color: var(--royal-blue);
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .university-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+        
+        .download-btn {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .download-btn:hover {
+            background-color: #004494;
+        }
+        
+        .download-btn i {
+            margin-right: 5px;
+        }
+        
+        .search-box {
+            margin-bottom: 30px;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: #004494;
+        }
+        
+      
+        footer {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .footer-column {
+            flex-basis: 23%;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+        }
+        
+       
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .footer-column {
+                flex-basis: 48%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-column {
+                flex-basis: 100%;
+            }
+            
+            .university-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="header-container">
+            <div class="logo">
+               
+                <h1>SA University Hub</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                  
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+   
+    <section class="page-header">
+        <h1>University Prospectuses</h1>
+        <p>Download official prospectuses from all South African universities</p>
+    </section>
+
+    <main class="main-content">
+        <div class="search-box">
+            <input type="text" placeholder="Search for a university...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <ul class="university-list">
+            
+            <li class="university-item">
+                <div class="university-name">University of Cape Town (UCT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Western Cape</span>
+                </div>
+                <a href="UCT_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of Pretoria (UP)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="UP_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of KwaZulu-Natal (UKZN)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> KwaZulu-Natal</span>
+                </div>
+                <a href="UKZN_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of the Witwatersrand (Wits)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="Wits_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Stellenbosch University (SU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Western Cape</span>
+                </div>
+                <a href="Stellenbosch_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Rhodes University (RU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Eastern Cape</span>
+                </div>
+                <a href="https://www.ru.ac.za/admissiongateway/application/entryrequirements/" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of Fort Hare (UFH)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Eastern Cape</span>
+                </div>
+                <a href="Fort Hare_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of Limpopo (UL)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Limpopo</span>
+                </div>
+                <a href="UL_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of the Western Cape (UWC)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Western Cape</span>
+                </div>
+                <a href="UWC_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of Venda (UNIVEN)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Limpopo</span>
+                </div>
+                <a href="UV_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of Zululand (UNIZULU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> KwaZulu-Natal</span>
+                </div>
+                <a href="Zululand_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">North-West University (NWU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> North West</span>
+                </div>
+                <a href="NWU_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of Johannesburg (UJ)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="UJ_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Tshwane University of Technology (TUT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> University of Technology</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="TUT_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Durban University of Technology (DUT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> University of Technology</span>
+                    <span><i class="fas fa-map-marker-alt"></i> KwaZulu-Natal</span>
+                </div>
+                <a href="DUT_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Central University of Technology (CUT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> University of Technology</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Free State</span>
+                </div>
+                <a href="https://www.cut.ac.za/programmes-offered/" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Vaal University of Technology (VUT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> University of Technology</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="VUT_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Mangosuthu University of Technology (MUT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> University of Technology</span>
+                    <span><i class="fas fa-map-marker-alt"></i> KwaZulu-Natal</span>
+                </div>
+                <a href="https://mut-edu.com/prospective-students/study-at-mut/" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Cape Peninsula University of Technology (CPUT)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> University of Technology</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Western Cape</span>
+                </div>
+                <a href="CPUT_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+        
+            <li class="university-item">
+                <div class="university-name">University of Mpumalanga (UMP)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Comprehensive University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Mpumalanga</span>
+                </div>
+                <a href="UM_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Sefako Makgatho Health Sciences University (SMU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Comprehensive University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="Sefako_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Sol Plaatje University (SPU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Comprehensive University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Northern Cape</span>
+                </div>
+                <a href="SPU_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of the Free State (UFS)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Free State</span>
+                </div>
+                <a href="UFS_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of the Witwatersrand (Wits)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Traditional University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="Wits_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">University of South Africa (UNISA)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Distance Learning</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Gauteng</span>
+                </div>
+                <a href="UNISA_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+            </li>
+            
+            <li class="university-item">
+                <div class="university-name">Nelson Mandela University (NMU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Comprehensive University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Eastern Cape</span>
+                </div>
+                <a href="NMU_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+
+                </li>
+            
+            <li class="university-item">
+                <div class="university-name">Walter Sisulu University (WSU)</div>
+                <div class="university-meta">
+                    <span><i class="fas fa-university"></i> Comprehensive University</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Eastern Cape</span>
+                </div>
+                <a href="WSU_Prospectus.pdf" class="download-btn" download>
+                    <i class="fas fa-download"></i> Download Prospectus
+                </a>
+
+            </li>
+        </ul>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                    <li><a href="Prospectuses.html">Prospectuses</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                   <li><a href="Prospectuses.html">Prospectuses</a></li>
+                   <li><a href="Funding Options.html">Funding Options</a></li>
+                   
+                    
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@sauniversityhub.co.za</li>
+                    <li><i class="fas fa-phone"></i> +27 64 734 9470</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 24-26 Scanlan st, Kimberley</li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1AM7M6NX5T/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/university74563?t=83Cef0nEBhVKl35Ngjz-_w&s=09"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/sa_university_hub?igsh=MWJ6MWZmOGkyam1jag=="><i class="fab fa-instagram"></i></a>
+                   
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 SA University Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-box input');
+            const searchBtn = document.querySelector('.search-box button');
+            const universityItems = document.querySelectorAll('.university-item');
+            
+            function filterUniversities() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                
+                universityItems.forEach(item => {
+                    const universityName = item.querySelector('.university-name').textContent.toLowerCase();
+                    if (universityName.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            searchBtn.addEventListener('click', filterUniversities);
+            
+            searchInput.addEventListener('keyup', filterUniversities);
+        });
+    </script>
+</body>
+</html>

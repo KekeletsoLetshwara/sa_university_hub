@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA University Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #0056b3;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --black: #000000;
+            --light-gray: #f9f9f9;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+     
+        header {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--white);
+        }
+        
+      
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+       
+        .hero {
+            height: 500px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            color: var(--royal-blue);
+            font-size: 36px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+     
+        .universities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .university-card {
+            background-color: var(--white);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .university-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .university-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            border: 1px solid #eee;
+        }
+        
+        .university-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .university-info h3 {
+            color: var(--royal-blue);
+            margin-bottom: 10px;
+        }
+        
+        .university-info p {
+            color: var(--dark-gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: var(--royal-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #004494;
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--royal-blue);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: var(--royal-blue);
+            margin-bottom: 15px;
+        }
+        
+      
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+            background-color: var(--royal-blue);
+            color: var(--white);
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+        
+        .btn-secondary {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e6c200;
+        }
+        
+      
+        footer {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .footer-column {
+            flex-basis: 23%;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+        }
+        
+     
+        @media (max-width: 992px) {
+            .universities-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .footer-column {
+                flex-basis: 48%;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .footer-column {
+                flex-basis: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .universities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                
+                <h1>SA University Hub</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                   
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+ 
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover South Africa's Top Universities</h1>
+            <p>Your comprehensive guide to higher education institutions across South Africa. Find the perfect university for your academic journey.</p>
+            <a href="All Universities.html" class="btn btn-primary">Explore Universities</a>
+        </div>
+    </section>
+
+  
+    <main class="main-content">
+     
+        <section id="universities">
+            <div class="section-title">
+                <h2>Featured Universities</h2>
+            </div>
+            
+            <div class="universities-grid">
+              
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="UCT_logo.jpeg" alt="University of Cape Town">
+                    </div>
+                    <div class="university-info">
+                        <h3>University of Cape Town</h3>
+                        <p>Africa's leading research university located in the beautiful city of Cape Town.</p>
+                        <a href="SPU.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+             
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="Wits_logo.png" alt="University of the Witwatersrand">
+                    </div>
+                    <div class="university-info">
+                        <h3>University of the Witwatersrand</h3>
+                        <p>A leading research university in Johannesburg with a strong reputation in science and engineering.</p>
+                        <a href="wits.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+            
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="Stellenbosch_logo.png" alt="Stellenbosch University">
+                    </div>
+                    <div class="university-info">
+                        <h3>Stellenbosch University</h3>
+                        <p>One of South Africa's leading tertiary institutions based in the Western Cape winelands.</p>
+                        <a href="stellenbosch.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+               
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="UP_logo.png" alt="University of Pretoria">
+                    </div>
+                    <div class="university-info">
+                        <h3>University of Pretoria</h3>
+                        <p>One of Africa's top universities with the largest residential campus in South Africa.</p>
+                        <a href="UP.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+            
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="UKZN_logo.jpg" alt="University of KwaZulu-Natal">
+                    </div>
+                    <div class="university-info">
+                        <h3>University of KwaZulu-Natal</h3>
+                        <p>A leading university with a strong focus on African scholarship and research.</p>
+                        <a href="ukzn.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+             
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="UJ_logo.jpeg" alt="University of Johannesburg">
+                    </div>
+                    <div class="university-info">
+                        <h3>University of Johannesburg</h3>
+                        <p>A vibrant and cosmopolitan university anchored in Africa and driven by a powerful strategy.</p>
+                        <a href="uj.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+             
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="Rhodes_logo.png" alt="Rhodes University">
+                    </div>
+                    <div class="university-info">
+                        <h3>Rhodes University</h3>
+                        <p>A small, research-intensive university known for its strong journalism and humanities programs.</p>
+                        <a href="rhodes.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                
+             
+                <div class="university-card">
+                    <div class="university-logo">
+                        <img src="UWC_logo.jpeg" alt="University of the Western Cape">
+                    </div>
+                    <div class="university-info">
+                        <h3>University of the Western Cape</h3>
+                        <p>A national university with a proud history of academic excellence and social justice.</p>
+                        <a href="uwc.html" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <section class="features">
+        <div class="features-container">
+            <div class="section-title">
+                <h2>Why Use SA University Hub?</h2>
+            </div>
+            
+            <div class="features-grid">
+              
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Comprehensive Listings</h3>
+                    <p>Detailed information about all accredited universities in South Africa, including programs, fees, and admission requirements.</p>
+                </div>
+                
+            
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Program Comparisons</h3>
+                    <p>Compare different programs across universities to find the best fit for your academic and career goals.</p>
+                </div>
+                
+            
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Application Deadlines</h3>
+                    <p>Never miss important application dates with our up-to-date calendar of university deadlines.</p>
+                </div>
+                
+            
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Student Reviews</h3>
+                    <p>Read authentic reviews from current and former students about their university experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="cta-section">
+        <h2>Ready to Find Your Perfect University?</h2>
+        <p>Start your journey today by exploring our comprehensive database of South African universities and programs.</p>
+        <a href="All Universities.html" class="btn btn-secondary">Browse All Universities</a>
+    </section>
+
+ 
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="Prospectuses.html">Prospectuses</a></li>
+                    <li><a href="#">Funding Options</a></li>
+                   
+                    
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@sauniversityhub.co.za</li>
+                    <li><i class="fas fa-phone"></i> +27 64 734 9470</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 24-26 Scanlan st, Kimberley</li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1AM7M6NX5T/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/university74563?t=83Cef0nEBhVKl35Ngjz-_w&s=09"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/sa_university_hub?igsh=MWJ6MWZmOGkyam1jag=="><i class="fab fa-instagram"></i></a>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 SA University Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

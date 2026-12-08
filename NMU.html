@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelson Mandela University | SA University Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #0056b3;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --black: #000000;
+            --light-gray: #f9f9f9;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--white);
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+        /* University Header */
+        .university-header {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .university-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+        }
+        
+        .university-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+        }
+        
+        .university-header-content h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .university-header-content p {
+            font-size: 20px;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        /* University Content */
+        .university-content {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        
+        .university-section {
+            margin-bottom: 50px;
+        }
+        
+        .university-section h2 {
+            color: var(--royal-blue);
+            font-size: 32px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .university-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        /* Faculties Section */
+        .faculties-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .faculty-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .faculty-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .faculty-card:hover .faculty-image img {
+            transform: scale(1.05);
+        }
+        
+        .faculty-info {
+            padding: 20px;
+        }
+        
+        .faculty-info h3 {
+            color: var(--royal-blue);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .faculty-summary {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        .faculty-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            color: var(--dark-gray);
+        }
+        
+        .faculty-details.active {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in;
+        }
+        
+        .toggle-details {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .toggle-details:hover {
+            background-color: #004494;
+        }
+        
+        .toggle-details i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .toggle-details.active i {
+            transform: rotate(180deg);
+        }
+        
+        /* CTA Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--royal-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #004494;
+        }
+        
+        .btn-secondary {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e6c200;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .footer-column {
+            flex-basis: 23%;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .faculties-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-column {
+                flex-basis: 48%;
+            }
+            
+            .university-header-content h1 {
+                font-size: 36px;
+            }
+            
+            .university-header-content p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .university-header {
+                height: 300px;
+            }
+            
+            .university-header-content h1 {
+                font-size: 32px;
+            }
+            
+            .university-section h2 {
+                font-size: 28px;
+            }
+            
+            .footer-column {
+                flex-basis: 100%;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .faculties-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .university-header-content h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+               
+                <h1>SA University Hub</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- University Header with Image -->
+    <section class="university-header" style="background-image: url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%253D%253D&auto=format&fit=crop&w=1374&q=80');">
+        <div class="university-header-content">
+            <h1>Nelson Mandela University</h1>
+            <p>A dynamic African university, recognized for its leadership in generating cutting-edge knowledge and innovation.</p>
+        </div>
+    </section>
+
+    <!-- University Content -->
+    <section class="university-content">
+        <!-- About Section -->
+        <div class="university-section">
+            <h2>About NMU</h2>
+            <p>Nelson Mandela University (NMU) is a comprehensive university located in Port Elizabeth, South Africa, with a strong focus on innovation and engagement. Named after Nelson Mandela, the university was established in 2005 through the merger of the University of Port Elizabeth, Port Elizabeth Technikon, and Vista University's Port Elizabeth campus.</p>
+            
+            <p>With over 27,000 students, NMU offers a wide range of academic programs across seven faculties. The university is known for its strong emphasis on sustainability, marine sciences, and its commitment to social justice - values that reflect Nelson Mandela's legacy. NMU has multiple campuses spread across Port Elizabeth, each with its own unique character and academic focus.</p>
+        </div>
+
+        <!-- Faculties Section -->
+        <div class="university-section">
+            <h2>Our Faculties</h2>
+            <div class="faculties-container">
+                <!-- Faculty 1 -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Business and Economic Sciences">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Business and Economic Sciences</h3>
+                        <p class="faculty-summary">Offering degrees in Accounting, Business Management, Economics, and Tourism Management.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Business and Economic Sciences at NMU prepares students for leadership roles in business and government. Our programs combine theoretical knowledge with practical application.</p>
+                            <ul>
+                                <li>Bachelor of Commerce</li>
+                                <li>Bachelor of Business Administration</li>
+                                <li>Bachelor of Economics</li>
+                                <li>Postgraduate Diplomas</li>
+                                <li>Master's and PhD Programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty 2 -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Engineering, the Built Environment and Technology">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Engineering, the Built Environment and Technology</h3>
+                        <p class="faculty-summary">Programs in Architecture, Civil Engineering, Electrical Engineering, and Information Technology.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>This faculty is known for its hands-on approach to engineering and technology education, with strong industry links and state-of-the-art facilities.</p>
+                            <ul>
+                                <li>Architecture</li>
+                                <li>Civil Engineering</li>
+                                <li>Electrical Engineering</li>
+                                <li>Mechanical Engineering</li>
+                                <li>Information Technology</li>
+                                <li>Quantity Surveying</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty 3 -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Health Sciences">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Health Sciences</h3>
+                        <p class="faculty-summary">Medicine, Nursing, Pharmacy, and other health-related programs.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Health Sciences is committed to producing healthcare professionals who can meet the challenges of South Africa's healthcare system.</p>
+                            <ul>
+                                <li>Bachelor of Medicine and Bachelor of Surgery (MBChB)</li>
+                                <li>Bachelor of Nursing</li>
+                                <li>Bachelor of Pharmacy</li>
+                                <li>Emergency Medical Care</li>
+                                <li>Biomedical Technology</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty 4 -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Humanities">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Humanities</h3>
+                        <p class="faculty-summary">Arts, Education, Languages, Psychology, and Social Sciences.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Humanities explores human culture, behavior, and thought through diverse disciplines that prepare students for meaningful careers.</p>
+                            <ul>
+                                <li>Bachelor of Arts</li>
+                                <li>Bachelor of Education</li>
+                                <li>Bachelor of Social Work</li>
+                                <li>Psychology</li>
+                                <li>Journalism</li>
+                                <li>Languages and Literature</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty 5 -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Law">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Law</h3>
+                        <p class="faculty-summary">Undergraduate and postgraduate law degrees with a focus on human rights and social justice.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Law at NMU emphasizes the values of justice, equality, and human dignity that Nelson Mandela championed.</p>
+                            <ul>
+                                <li>Bachelor of Laws (LLB)</li>
+                                <li>Postgraduate Diplomas</li>
+                                <li>Master's Programs</li>
+                                <li>PhD in Law</li>
+                                <li>Specialized programs in:
+                                    <ul>
+                                        <li>Human Rights Law</li>
+                                        <li>Maritime Law</li>
+                                        <li>Environmental Law</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty 6 -->
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Science">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Science</h3>
+                        <p class="faculty-summary">Biological Sciences, Chemistry, Computer Science, Mathematics, and Physics.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Science is particularly strong in marine and environmental sciences, reflecting NMU's coastal location and commitment to sustainability.</p>
+                            <ul>
+                                <li>Biological Sciences</li>
+                                <li>Chemistry</li>
+                                <li>Computer Science</li>
+                                <li>Mathematics</li>
+                                <li>Physics</li>
+                                <li>Marine Biology</li>
+                                <li>Environmental Science</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Section -->
+        <div class="university-section">
+            <h2>Start Your Journey</h2>
+            <p>Begin your application process or download the university prospectus to learn more about the programs offered at Nelson Mandela University.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://www.mandela.ac.za/Study-at-Mandela/Application/Apply-Undergraduate" class="btn btn-primary">Apply Now</a>
+                <a href="NMU_Prospectus.pdf" class="btn btn-secondary">Download Prospectus</a>
+                <a href="All Universities.html" class="btn btn-secondary">View Other Universities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="Prospectus.html">Prospectuses</a></li>
+                    <li><a href="Funding Options.html">Funding Options</a></li>
+                    
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@sauniversityhub.co.za</li>
+                    <li><i class="fas fa-phone"></i> +27 12 345 6789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 24-26 Scanlan st, Kimberley</li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1AM7M6NX5T/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/university74563?t=83Cef0nEBhVKl35Ngjz-_w&s=09"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/sa_university_hub?igsh=MWJ6MWZmOGkyam1jag=="><i class="fab fa-instagram"></i></a>
+                  
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 SA University Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Faculty Details Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.toggle-details');
+            
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const details = this.nextElementSibling;
+                    this.classList.toggle('active');
+                    details.classList.toggle('active');
+                    
+                    // Change button text based on state
+                    if (details.classList.contains('active')) {
+                        this.innerHTML = 'Hide Details <i class="fas fa-chevron-up"></i>';
+                    } else {
+                        this.innerHTML = 'View Details <i class="fas fa-chevron-down"></i>';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Mpumalanga | SA University Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        
+       :root {
+            --royal-blue: #0056b3;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --black: #000000;
+            --light-gray: #f9f9f9;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+      
+        header {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            margin: 0;
+            color: var(--white);
+        }
+        
+     
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+    
+        .university-header {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .university-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+        }
+        
+        .university-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+        }
+        
+        .university-header-content h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .university-header-content p {
+            font-size: 20px;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+     
+        .university-content {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        
+        .university-section {
+            margin-bottom: 50px;
+        }
+        
+        .university-section h2 {
+            color: var(--royal-blue);
+            font-size: 32px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .university-section h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+       
+        .faculties-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .faculty-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .faculty-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .faculty-card:hover .faculty-image img {
+            transform: scale(1.05);
+        }
+        
+        .faculty-info {
+            padding: 20px;
+        }
+        
+        .faculty-info h3 {
+            color: var(--royal-blue);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .faculty-summary {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        .faculty-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            color: var(--dark-gray);
+        }
+        
+        .faculty-details.active {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in;
+        }
+        
+        .toggle-details {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .toggle-details:hover {
+            background-color: #004494;
+        }
+        
+        .toggle-details i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .toggle-details.active i {
+            transform: rotate(180deg);
+        }
+        
+       
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--royal-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #004494;
+        }
+        
+        .btn-secondary {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e6c200;
+        }
+        
+      
+        footer {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .footer-column {
+            flex-basis: 23%;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--royal-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+        }
+        
+        
+        @media (max-width: 992px) {
+            .faculties-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .footer-column {
+                flex-basis: 48%;
+            }
+            
+            .university-header-content h1 {
+                font-size: 36px;
+            }
+            
+            .university-header-content p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .university-header {
+                height: 300px;
+            }
+            
+            .university-header-content h1 {
+                font-size: 32px;
+            }
+            
+            .university-section h2 {
+                font-size: 28px;
+            }
+            
+            .footer-column {
+                flex-basis: 100%;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .faculties-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .university-header-content h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="header-container">
+            <div class="logo">
+               
+                <h1>SA University Hub</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section class="university-header" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+        <div class="university-header-content">
+            <h1>University of Mpumalanga</h1>
+            <p>A young, vibrant university committed to excellence in teaching, research and community engagement in Mpumalanga.</p>
+        </div>
+    </section>
+
+    
+    <section class="university-content">
+        
+        <div class="university-section">
+            <h2>About UMP</h2>
+            <p>The University of Mpumalanga (UMP) is South Africa's newest university, established in 2014. With campuses in Mbombela and Siyabuswa, UMP is rapidly growing as an institution of higher learning that serves the Mpumalanga province and beyond.</p>
+            
+            <p>UMP offers career-focused programs designed to meet the needs of the region's economy, with particular strengths in agriculture, environmental sciences, and education. As a young university, UMP combines innovative teaching methods with a strong commitment to research that addresses local and national challenges.</p>
+        </div>
+
+      
+        <div class="university-section">
+            <h2>Our Faculties</h2>
+            <div class="faculties-container">
+              
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Faculty of Agriculture and Natural Sciences">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Agriculture and Natural Sciences</h3>
+                        <p class="faculty-summary">Programs in Agriculture, Environmental Science, and Biological Sciences.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Agriculture and Natural Sciences focuses on sustainable agricultural practices and environmental management.</p>
+                            <ul>
+                                <li>Bachelor of Agriculture in Agricultural Extension and Rural Resource Management</li>
+                                <li>Bachelor of Science in Agriculture (Plant Production)</li>
+                                <li>Bachelor of Science in Environmental Science</li>
+                                <li>Diploma in Agriculture in Plant Production</li>
+                                <li>Advanced Diploma in Agricultural Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+              
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Education">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Education</h3>
+                        <p class="faculty-summary">Teacher education programs for Foundation and Intermediate Phases.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Education prepares teachers with innovative approaches to education.</p>
+                            <ul>
+                                <li>Bachelor of Education (Foundation Phase)</li>
+                                <li>Bachelor of Education (Intermediate Phase)</li>
+                                <li>Postgraduate Certificate in Education (PGCE)</li>
+                                <li>Advanced Diploma in Intermediate Phase Teaching</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+             
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Economics, Development and Business Sciences">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Economics, Development and Business Sciences</h3>
+                        <p class="faculty-summary">Programs in Business, Economics, and Development Studies.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>This faculty focuses on economic development and business management in the regional context.</p>
+                            <ul>
+                                <li>Bachelor of Commerce in General Accounting</li>
+                                <li>Bachelor of Development Studies</li>
+                                <li>Diploma in Retail Business Management</li>
+                                <li>Diploma in Hospitality Management</li>
+                                <li>Advanced Diploma in Economic Development</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+               
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Faculty of Humanities and Social Sciences">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Faculty of Humanities and Social Sciences</h3>
+                        <p class="faculty-summary">Programs in Arts, Culture, and Social Sciences.</p>
+                        <button class="toggle-details">View Details <i class="fas fa-chevron-down"></i></button>
+                        <div class="faculty-details">
+                            <p>The Faculty of Humanities and Social Sciences explores human culture and society.</p>
+                            <ul>
+                                <li>Bachelor of Arts in Community Development</li>
+                                <li>Bachelor of Arts in Heritage and Tourism</li>
+                                <li>Diploma in Public Management</li>
+                                <li>Advanced Diploma in Heritage and Cultural Tourism</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="university-section">
+            <h2>Start Your Journey</h2>
+            <p>Begin your application process or download the university prospectus to learn more about the programs offered at the University of Mpumalanga.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://www.ump.ac.za/Study-with-us/Application-Process/Online-Applications" class="btn btn-primary">Apply Now</a>
+                <a href="UM_Prospectus.pdf" class="btn btn-secondary">Download Prospectus</a>
+                <a href="All Universities.html" class="btn btn-secondary">View Other Universities</a>
+            </div>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="All Universities.html">Universities</a></li>
+                    <li><a href="Feedback.html">Feedback</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Contact Us.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="Prospectus.html">Prospectuses</a></li>
+                    <li><a href="Funding Options.html">Funding Options</a></li>
+                   
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@sauniversityhub.co.za</li>
+                    <li><i class="fas fa-phone"></i> +27 64734 9470</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 24-26 Scanlan st, Kimberley</li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1AM7M6NX5T/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/university74563?t=83Cef0nEBhVKl35Ngjz-_w&s=09"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/sa_university_hub?igsh=MWJ6MWZmOGkyam1jag=="><i class="fab fa-instagram"></i></a>
+                 
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 SA University Hub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.toggle-details');
+            
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const details = this.nextElementSibling;
+                    this.classList.toggle('active');
+                    details.classList.toggle('active');
+                    
+                  
+                    if (details.classList.contains('active')) {
+                        this.innerHTML = 'Hide Details <i class="fas fa-chevron-up"></i>';
+                    } else {
+                        this.innerHTML = 'View Details <i class="fas fa-chevron-down"></i>';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
